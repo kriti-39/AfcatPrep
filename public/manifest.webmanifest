@@ -1,7 +1,7 @@
 {
-  "name": "AFCAT 50-Day Blueprint",
-  "short_name": "AFCAT Prep",
-  "description": "50-day AFCAT study tracker with free lessons and PYQs.",
+  "name": "Grasp",
+  "short_name": "Grasp",
+  "description": "A daily reading and practice companion.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
