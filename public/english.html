@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>AFCAT English Booklet</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+  :root{
+    --bg:#eef1f8; --surface:#ffffff; --surface-2:#f6f8fd;
+    --ink:#15233c; --muted:#5a6b86; --line:#dde3ef;
+    --accent:#1f5fe0; --accent-soft:#e4ecfd;
+    --good:#1a8a5a; --good-soft:#e0f3ea;
+    --gold:#9a7420; --gold-soft:#f5edda;
+    --shadow:0 1px 2px rgba(20,35,60,.05),0 10px 30px rgba(20,35,60,.08);
+    --head:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+    --body:"Inter",ui-sans-serif,system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#070d1a; --surface:#142136; --surface-2:#1d2d48;
+    --ink:#eef3fd; --muted:#a3b4d1; --line:#32466a;
+    --accent:#6aa6ff; --accent-soft:#1d3a6b;
+    --good:#2fcf8c; --good-soft:#123a2b;
+    --gold:#d6ab57; --gold-soft:#2c2718;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#070d1a; --surface:#142136; --surface-2:#1d2d48;
+    --ink:#eef3fd; --muted:#a3b4d1; --line:#32466a;
+    --accent:#6aa6ff; --accent-soft:#1d3a6b;
+    --good:#2fcf8c; --good-soft:#123a2b;
+    --gold:#d6ab57; --gold-soft:#2c2718;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased}
+
+  .appbar{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+  .appbar-in{display:flex;align-items:center;gap:9px;height:52px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  .brand{display:flex;align-items:center;gap:9px;font-family:var(--head);font-weight:700;font-size:1rem;letter-spacing:-.01em}
+  .brand .mk{width:26px;height:26px;border-radius:8px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;flex:none;color:var(--accent);font-weight:700;font-family:var(--head);font-size:.9rem}
+  nav.chips{position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:29;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:7px;overflow-x:auto;padding:9px max(16px,env(safe-area-inset-left,0px));-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  nav.chips::-webkit-scrollbar{display:none}
+  nav.chips a{flex:none;font-size:.78rem;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;white-space:nowrap}
+  nav.chips a:hover{color:var(--accent);border-color:var(--accent)}
+
+  .wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:0 calc(64px + env(safe-area-inset-bottom,0px))}
+  .hero{padding:26px 0 8px}
+  .hero h1{font-family:var(--head);font-weight:700;font-size:clamp(1.7rem,5.5vw,2.3rem);margin:0;letter-spacing:-.015em}
+  .hero p{color:var(--muted);font-size:.9rem;margin:8px 0 0;max-width:60ch}
+
+  section{scroll-margin-top:120px;margin-top:34px}
+  .sec-k{font-family:var(--head);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  section h2{font-family:var(--head);font-weight:700;font-size:1.4rem;margin:4px 0 2px;letter-spacing:-.01em}
+  section > p.lead{color:var(--muted);font-size:.88rem;margin:0 0 14px}
+
+  h3{font-family:var(--head);font-weight:600;font-size:1.02rem;margin:20px 0 8px}
+  .rule{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:12px 14px;margin:10px 0;box-shadow:var(--shadow)}
+  .rule b{font-weight:600}
+  .rule .ex{display:block;margin-top:5px;color:var(--muted);font-size:.9rem}
+  .rule .ex em{color:var(--ink);font-style:normal;font-weight:600;border-bottom:1.5px solid var(--good)}
+  .rule .ex .x{color:var(--ink);text-decoration:line-through;text-decoration-color:#c0392b}
+  ul.tight{margin:8px 0;padding-left:20px}
+  ul.tight li{margin:4px 0;font-size:.92rem}
+
+  /* vocab / idiom lists */
+  .bank{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:10px 0}
+  .bank .row{display:grid;grid-template-columns:minmax(120px,0.9fr) 1.4fr;gap:10px;padding:10px 13px;border-bottom:1px solid var(--line);font-size:.9rem}
+  .bank .row:last-child{border-bottom:0}
+  .bank .row:nth-child(odd){background:var(--surface-2)}
+  .bank .w{font-weight:600}
+  .bank .w .pos{font-weight:400;color:var(--muted);font-size:.78rem}
+  .bank .m{color:var(--muted)}
+  .bank .m b{color:var(--ink);font-weight:600}
+  .bank.three .row{grid-template-columns:minmax(110px,.85fr) 1fr 1.1fr}
+  .pair{color:var(--ink)} .pair .anto{color:#c0392b;font-weight:600}
+  @media (prefers-color-scheme:dark){.pair .anto{color:#ff8a7a}}
+  :root[data-theme="dark"] .pair .anto{color:#ff8a7a}
+
+  details.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:9px 0;box-shadow:var(--shadow)}
+  details.q summary{cursor:pointer;font-weight:600;font-size:.9rem;color:var(--accent);list-style:none}
+  details.q summary::-webkit-details-marker{display:none}
+  details.q summary::before{content:"▸ ";color:var(--accent)}
+  details.q[open] summary::before{content:"▾ "}
+  details.q .qs{margin:10px 0 0;font-size:.92rem}
+  details.q .qs ol{margin:0;padding-left:20px}
+  details.q .qs li{margin:7px 0}
+  details.q .ans{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--good)}
+  details.q .ans b{color:var(--ink)}
+  .passage{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:.92rem;margin:10px 0}
+
+  .note{background:var(--gold-soft);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:.85rem;color:var(--ink);margin:14px 0}
+
+  /* PYQ paper links */
+  .papers{display:grid;grid-template-columns:1fr;gap:9px;margin:12px 0}
+  .papers a{display:flex;align-items:center;gap:11px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--good);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);color:var(--ink)}
+  .papers a:hover{border-color:var(--accent);border-left-color:var(--accent)}
+  .papers .pi{width:30px;height:30px;border-radius:8px;flex:none;background:var(--good-soft);color:var(--good);display:flex;align-items:center;justify-content:center;font-size:1rem}
+  .papers .pt{font-weight:600;font-size:.92rem;line-height:1.3}
+  .papers .pd{color:var(--muted);font-size:.8rem;margin-top:1px}
+  .papers .go{margin-left:auto;color:var(--muted);font-size:1.1rem;flex:none}
+  .tag{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 7px;vertical-align:middle;margin-left:7px}
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;text-align:center}
+</style>
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-in">
+      <div class="brand"><span class="mk">Aa</span> AFCAT English</div>
+    </div>
+  </header>
+  <nav class="chips">
+    <a href="#pyq">★ PYQ Papers</a>
+    <a href="#grammar">Grammar &amp; Errors</a>
+    <a href="#fill">Fill-ups</a>
+    <a href="#syn">Synonyms</a>
+    <a href="#anto">Antonyms</a>
+    <a href="#oneword">One-word</a>
+    <a href="#idioms">Idioms</a>
+    <a href="#cloze">Cloze</a>
+    <a href="#jumble">Jumbles</a>
+    <a href="#rc">Comprehension</a>
+    <a href="#bank">Vocab Bank</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="hero">
+      <h1>English Booklet</h1>
+      <p>Everything in AFCAT's Verbal Ability section — rules, examples and practice. Tap any <b>Show answers</b> to self-test. ✓ = correct usage, <span style="text-decoration:line-through;text-decoration-color:#c0392b">struck</span> = wrong.</p>
+    </div>
+
+    <div class="note"><b>How to use:</b> Start with the <b>PYQ Papers</b> below — real solved past papers to download and attempt. Then work through each topic: read the rule and example, then try the practice. <b>Honest note:</b> the IAF does not officially release AFCAT papers, so all "PYQs" are memory-based (reconstructed by candidates/coaching sites). The recalled items here use standard, exam-accurate meanings; practice sets are previous-year-style &amp; expected.</div>
+
+    <!-- ===================== PYQ ===================== -->
+    <section id="pyq">
+      <div class="sec-k">Previous Year</div>
+      <h2>PYQ Papers <span class="tag">real, free</span></h2>
+      <p class="lead">Free solved AFCAT papers with the English (Verbal Ability) section. Open on your phone, attempt the English part, then check answers. Links open externally.</p>
+      <div class="papers">
+        <a href="https://competition.careers360.com/articles/afcat-question-papers" target="_blank" rel="noopener">
+          <span class="pi">📄</span>
+          <span><span class="pt">Careers360 — AFCAT papers (shift-wise)</span><span class="pd">Most current. Memory-based English sets incl. 2021/2025 — synonyms, antonyms, idioms.</span></span>
+          <span class="go">→</span>
+        </a>
+        <a href="https://edurev.in/p/489690/previous-year-question-paper-afcat-2025-paper-2" target="_blank" rel="noopener">
+          <span class="pi">📄</span>
+          <span><span class="pt">AFCAT 2 2025 — solved paper (EduRev)</span><span class="pd">Full solved paper with a Verbal Ability section (one-word, idioms).</span></span>
+          <span class="go">→</span>
+        </a>
+        <a href="https://edurev.in/p/489688/afcat-past-year-paper-solved-ii-2023-pdf" target="_blank" rel="noopener">
+          <span class="pi">📄</span>
+          <span><span class="pt">AFCAT 2 2023 — solved paper (EduRev)</span><span class="pd">Solved, with synonym / antonym / one-word items.</span></span>
+          <span class="go">→</span>
+        </a>
+        <a href="https://www.doorsteptutor.com/Exams/AFCAT/AFCAT-General/Questions/Topic-Verbal-Ability-in-English-1/" target="_blank" rel="noopener">
+          <span class="pi">🗂️</span>
+          <span><span class="pt">DoorstepTutor — 262 Verbal Ability PYQs</span><span class="pd">Large topic-wise bank of past verbal-ability questions with answers.</span></span>
+          <span class="go">→</span>
+        </a>
+        <a href="https://10yearsquestionpaper.com/afcat" target="_blank" rel="noopener">
+          <span class="pi">📄</span>
+          <span><span class="pt">10 Years Question Paper — AFCAT</span><span class="pd">Several past AFCAT papers as free PDFs to download.</span></span>
+          <span class="go">→</span>
+        </a>
+        <a href="https://ncaacademy.com/afcat-previous-year-papers/" target="_blank" rel="noopener">
+          <span class="pi">🗂️</span>
+          <span><span class="pt">New Careers Academy — papers + 30 sample Qs</span><span class="pd">Paper archive 2016–2025 plus 10 solved verbal-ability questions.</span></span>
+          <span class="go">→</span>
+        </a>
+      </div>
+      <div class="note" style="margin-top:4px"><b>⚠ Check the answers.</b> These are community/coaching sites — solutions (especially idioms &amp; synonyms) can have errors. Cross-check anything doubtful against a dictionary.</div>
+
+      <h3>Recalled from AFCAT papers <span class="tag">memory-based</span></h3>
+      <p class="lead" style="margin-top:2px">Items candidates reported seeing in past AFCAT papers. Meanings below are standard &amp; exam-accurate.</p>
+
+      <h3 style="font-size:.95rem">Idioms seen in papers</h3>
+      <div class="bank" id="pyqIdiom"></div>
+
+      <h3 style="font-size:.95rem">Synonyms / Antonyms seen in papers</h3>
+      <div class="bank three" id="pyqSyn"></div>
+
+      <h3 style="font-size:.95rem">One-word substitutions seen in papers</h3>
+      <div class="bank" id="pyqOw"></div>
+    </section>
+
+    <!-- ===================== GRAMMAR ===================== -->
+    <section id="grammar">
+      <div class="sec-k">Topic 1</div>
+      <h2>Grammar &amp; Spotting the Error</h2>
+      <p class="lead">The biggest scoring area. Learn these rules — errors are almost always one of them.</p>
+
+      <h3>1. Subject–Verb Agreement</h3>
+      <div class="rule">
+        <b>Each, every, either, neither, one of, everyone, nobody, anybody → singular verb.</b>
+        <span class="ex">Each of the boys <em>was</em> present. · One of the girls <em>has</em> won.</span>
+      </div>
+      <div class="rule">
+        <b>"A number of" → plural verb; "The number of" → singular verb.</b>
+        <span class="ex">A number of students <em>are</em> absent. · The number of students <em>is</em> falling.</span>
+      </div>
+      <div class="rule">
+        <b>With either…or / neither…nor / not only…but also, the verb agrees with the NEARER subject.</b>
+        <span class="ex">Neither he nor his friends <em>are</em> coming.</span>
+      </div>
+      <div class="rule">
+        <b>"X as well as / along with / together with Y" → verb agrees with X only.</b>
+        <span class="ex">The teacher, as well as the students, <em>was</em> present.</span>
+      </div>
+      <div class="rule">
+        <b>Uncountable nouns take a singular verb and no plural "s": information, furniture, advice, luggage, scenery, poetry, equipment, news.</b>
+        <span class="ex">The news <em>is</em> true. · <span class="x">These furnitures</span> → This furniture.</span>
+      </div>
+
+      <h3>2. Tenses</h3>
+      <div class="rule">
+        <b>since / for → present perfect or perfect continuous.</b>
+        <span class="ex">He has lived here <em>since</em> 2010 / <em>for</em> ten years.</span>
+      </div>
+      <div class="rule">
+        <b>Definite past time (yesterday, ago, last year) → simple past, never present perfect.</b>
+        <span class="ex"><span class="x">I have met him yesterday</span> → I <em>met</em> him yesterday.</span>
+      </div>
+      <div class="rule">
+        <b>Earlier of two past actions → past perfect (had + V3).</b>
+        <span class="ex">The train <em>had left</em> before I reached the station.</span>
+      </div>
+      <div class="rule">
+        <b>Reported speech / sequence of tense: a past reporting verb pulls the rest to past.</b>
+        <span class="ex">He said that he <em>would</em> come (not "will").</span>
+      </div>
+
+      <h3>3. Articles (a / an / the)</h3>
+      <div class="rule">
+        <b>"a / an" depends on SOUND, not spelling.</b>
+        <span class="ex"><em>an</em> hour, <em>an</em> MLA, <em>an</em> honest man · <em>a</em> university, <em>a</em> one-rupee coin, <em>a</em> European.</span>
+      </div>
+      <div class="rule">
+        <b>"the" for unique things, superlatives, rivers, seas, mountain ranges, newspapers.</b>
+        <span class="ex">the sun, the best, the Ganga, the Himalayas.</span>
+      </div>
+
+      <h3>4. Prepositions (fixed pairs — memorise)</h3>
+      <ul class="tight">
+        <li>good <b>at</b>, bad <b>at</b>, afraid <b>of</b>, fond <b>of</b>, proud <b>of</b>, capable <b>of</b></li>
+        <li>interested <b>in</b>, married <b>to</b>, angry <b>with</b> (person) / <b>at</b> (thing)</li>
+        <li>differ <b>from</b> (things) / <b>with</b> (person), comply <b>with</b>, consist <b>of</b></li>
+        <li>depend <b>on</b>, insist <b>on</b>, congratulate <b>on</b>, suffer <b>from</b>, deprived <b>of</b></li>
+        <li><b>senior / junior / superior / inferior / prior / preferable</b> + <b>to</b> (never "than")</li>
+      </ul>
+      <div class="rule"><span class="ex"><span class="x">She is senior than me</span> → She is senior <em>to</em> me.</span></div>
+
+      <h3>5. Pronouns</h3>
+      <div class="rule">
+        <b>After a preposition → objective case (me, him, her, us, them).</b>
+        <span class="ex">Between you and <em>me</em> (not "I"). · Let him and <em>me</em> go.</span>
+      </div>
+
+      <h3>6. Degree &amp; Countables</h3>
+      <div class="rule">
+        <b>Comparative for two, superlative for more than two. No double comparatives.</b>
+        <span class="ex">He is the <em>taller</em> of the two. · <span class="x">more better</span> → better.</span>
+      </div>
+      <div class="rule">
+        <b>fewer / number → countable; less / amount → uncountable; many → countable, much → uncountable.</b>
+        <span class="ex"><em>Fewer</em> cars, <em>less</em> traffic. · A large <em>number</em> of people, a large <em>amount</em> of money.</span>
+      </div>
+
+      <h3>7. Correlatives (keep them paired &amp; parallel)</h3>
+      <ul class="tight">
+        <li>No sooner … <b>than</b> · Hardly / Scarcely … <b>when / before</b></li>
+        <li>Not only … <b>but also</b> · Either … <b>or</b> · Neither … <b>nor</b> · Though … <b>yet</b></li>
+        <li>Lest … <b>should</b> · So … <b>that</b> · Such … <b>that</b></li>
+      </ul>
+      <div class="rule">
+        <b>"No sooner / Hardly / Scarcely" at the start → inversion (helping verb before subject).</b>
+        <span class="ex">No sooner <em>did I reach</em> than it rained. · Hardly <em>had he slept</em> when the bell rang.</span>
+      </div>
+
+      <h3>8. Common confusables</h3>
+      <ul class="tight">
+        <li><b>its</b> (possessive) vs <b>it's</b> (it is) · <b>their / there / they're</b></li>
+        <li><b>affect</b> (verb, to influence) vs <b>effect</b> (noun, result)</li>
+        <li><b>between</b> (two) vs <b>among</b> (more than two) · <b>beside</b> (next to) vs <b>besides</b> (in addition)</li>
+      </ul>
+
+      <details class="q">
+        <summary>Practice — spot the error (5)</summary>
+        <div class="qs"><ol>
+          <li>One of the students (a)/ have not submitted (b)/ the assignment. (c)/ No error (d)</li>
+          <li>He is senior (a)/ than me (b)/ by three years. (c)/ No error (d)</li>
+          <li>The news (a)/ about the floods (b)/ are very disturbing. (c)/ No error (d)</li>
+          <li>He said that (a)/ he will (b)/ come tomorrow. (c)/ No error (d)</li>
+          <li>Between you (a)/ and I (b)/ there is a secret. (c)/ No error (d)</li>
+        </ol></div>
+        <div class="ans"><b>Answers:</b> 1-(b) have→has · 2-(b) than→to · 3-(c) are→is (news is singular) · 4-(b) will→would · 5-(b) I→me.</div>
+      </details>
+    </section>
+
+    <!-- ===================== FILL ===================== -->
+    <section id="fill">
+      <div class="sec-k">Topic 2</div>
+      <h2>Fill in the Blanks / Sentence Completion</h2>
+      <p class="lead">Decide by (1) collocation, (2) the connector's logic, (3) tense &amp; part of speech.</p>
+      <ul class="tight">
+        <li><b>Contrast:</b> although, though, however, despite, nevertheless, yet, whereas</li>
+        <li><b>Cause / effect:</b> because, since, as, therefore, hence, consequently, thus</li>
+        <li><b>Addition:</b> moreover, besides, furthermore, in addition</li>
+        <li><b>despite / in spite of</b> + noun/gerund; <b>although</b> + full clause</li>
+      </ul>
+      <details class="q">
+        <summary>Practice — fill the blank (5)</summary>
+        <div class="qs"><ol>
+          <li>Despite ____ hard, he failed. (a) work (b) working (c) worked</li>
+          <li>She was so tired ____ she could not stand. (a) that (b) which (c) so</li>
+          <li>____ he is poor, he is honest. (a) Because (b) Although (c) So</li>
+          <li>He is good ____ solving puzzles. (a) in (b) at (c) for</li>
+          <li>Hurry up ____ you will miss the train. (a) or (b) and (c) but</li>
+        </ol></div>
+        <div class="ans"><b>Answers:</b> 1-(b) working · 2-(a) that · 3-(b) Although · 4-(b) at · 5-(a) or.</div>
+      </details>
+    </section>
+
+    <!-- ===================== SYNONYMS ===================== -->
+    <section id="syn">
+      <div class="sec-k">Topic 3 · Vocab</div>
+      <h2>Synonyms</h2>
+      <p class="lead">High-frequency AFCAT words. Learn word → meaning → a synonym you can recognise.</p>
+      <div class="bank three" id="synBank"></div>
+    </section>
+
+    <!-- ===================== ANTONYMS ===================== -->
+    <section id="anto">
+      <div class="sec-k">Topic 4 · Vocab</div>
+      <h2>Antonyms</h2>
+      <p class="lead">Word and its opposite — the second word is the <span class="anto" style="color:#c0392b">antonym</span>.</p>
+      <div class="bank" id="antoBank"></div>
+    </section>
+
+    <!-- ===================== ONE WORD ===================== -->
+    <section id="oneword">
+      <div class="sec-k">Topic 5 · Vocab</div>
+      <h2>One-word Substitution</h2>
+      <p class="lead">A phrase replaced by a single word — a near-certain 2–4 marks.</p>
+      <div class="bank" id="owBank"></div>
+    </section>
+
+    <!-- ===================== IDIOMS ===================== -->
+    <section id="idioms">
+      <div class="sec-k">Topic 6 · Vocab</div>
+      <h2>Idioms &amp; Phrases</h2>
+      <p class="lead">Idiom → meaning, with an example sentence.</p>
+      <div class="bank" id="idiomBank"></div>
+    </section>
+
+    <!-- ===================== CLOZE ===================== -->
+    <section id="cloze">
+      <div class="sec-k">Topic 7</div>
+      <h2>Cloze Test</h2>
+      <p class="lead">A passage with blanks. Read the whole line — choose the word that fits grammar AND sense.</p>
+      <div class="passage">
+        Honesty is the most important <b>(1)</b> of a good character. An honest person is <b>(2)</b> by everyone.
+        He never tells a lie <b>(3)</b> he has to face trouble. People <b>(4)</b> on him because his words can be
+        trusted. In the long run, honesty always <b>(5)</b>.
+      </div>
+      <details class="q">
+        <summary>Options &amp; answers</summary>
+        <div class="qs"><ol>
+          <li>(a) quality (b) quantity (c) amount</li>
+          <li>(a) hated (b) respected (c) ignored</li>
+          <li>(a) because (b) even if (c) so</li>
+          <li>(a) depend (b) doubt (c) look</li>
+          <li>(a) fails (b) pays (c) loses</li>
+        </ol></div>
+        <div class="ans"><b>Answers:</b> 1-(a) quality · 2-(b) respected · 3-(b) even if · 4-(a) depend · 5-(b) pays.</div>
+      </details>
+    </section>
+
+    <!-- ===================== JUMBLES ===================== -->
+    <section id="jumble">
+      <div class="sec-k">Topic 8</div>
+      <h2>Sentence Rearrangement (Para-jumbles)</h2>
+      <p class="lead">Find the order P-Q-R-S that makes a logical paragraph.</p>
+      <ul class="tight">
+        <li><b>Opener:</b> an independent sentence — has a full noun, not a pronoun (it/they/this).</li>
+        <li><b>Pronouns point back:</b> "it / they / this" must follow the noun they replace.</li>
+        <li><b>a/an introduces</b> a thing (first mention); <b>the</b> refers back to it.</li>
+        <li><b>Connectors</b> (however, therefore, but, also) link to the previous idea — never start the paragraph.</li>
+        <li>Keep <b>time / cause → effect</b> order.</li>
+      </ul>
+      <details class="q">
+        <summary>Practice — arrange (2)</summary>
+        <div class="qs">
+          <p><b>Q1.</b> S1: Rohit reached the station early.<br>
+          P: There he met an old friend.<br>
+          Q: The two of them sat on a bench.<br>
+          R: They talked about their school days.<br>
+          S: Soon the train arrived and he left.</p>
+          <p><b>Q2.</b> P: It can purify water in minutes.<br>
+          Q: Scientists have invented a new device.<br>
+          R: This will help remote villages greatly.<br>
+          S: The device is small and cheap.</p>
+        </div>
+        <div class="ans"><b>Answers:</b> Q1 → P, Q, R, S. · Q2 → Q, S, P, R (Q introduces "a device"; S &amp; P describe "the device / it"; R concludes with "this").</div>
+      </details>
+    </section>
+
+    <!-- ===================== RC ===================== -->
+    <section id="rc">
+      <div class="sec-k">Topic 9</div>
+      <h2>Reading Comprehension</h2>
+      <p class="lead">Usually 1 passage, 4–5 questions. Answer only from the passage — not your own knowledge.</p>
+      <ul class="tight">
+        <li>Skim the <b>questions first</b>, then read the passage with those in mind.</li>
+        <li>For a "main idea" question, the answer is broad — not one small detail.</li>
+        <li>Reject options with extreme words (always, never, only) unless the passage says so.</li>
+        <li>For "meaning of the word", read the exact sentence it sits in.</li>
+      </ul>
+      <div class="passage">
+        Trees are vital to life on Earth. They release the oxygen we breathe and absorb carbon dioxide, which
+        helps control climate. Their roots hold the soil together and prevent floods. Forests are also home to
+        countless species of animals and birds. Yet humans cut down millions of trees every year for timber and
+        land, putting both climate and wildlife at risk.
+      </div>
+      <details class="q">
+        <summary>Questions &amp; answers (4)</summary>
+        <div class="qs"><ol>
+          <li>What do trees absorb? (a) oxygen (b) carbon dioxide (c) nitrogen</li>
+          <li>How do roots help? (a) give timber (b) hold soil &amp; prevent floods (c) release oxygen</li>
+          <li>Why are forests important for animals? (a) they are home to species (b) they give timber (c) they cause floods</li>
+          <li>The main idea of the passage is: (a) trees are useful and must be protected (b) timber is valuable (c) floods are dangerous</li>
+        </ol></div>
+        <div class="ans"><b>Answers:</b> 1-(b) · 2-(b) · 3-(a) · 4-(a).</div>
+      </details>
+    </section>
+
+    <!-- ===================== BANK ===================== -->
+    <section id="bank">
+      <div class="sec-k">Topic 10 · Cram sheet</div>
+      <h2>Extra Vocab Bank</h2>
+      <p class="lead">Quick-revision word → meaning. Skim this daily.</p>
+      <div class="bank" id="extraBank"></div>
+    </section>
+
+    <footer>AFCAT English — rules, examples &amp; practice. Pair this with daily reading. Good luck. ✈️</footer>
+  </div>
+
+<script>
+/* ---- recalled from past AFCAT papers (memory-based); standard meanings ---- */
+const PYQ_IDIOM=[
+  ["Walk on thin ice","to be in a risky or delicate situation","After the warning, he knew he was walking on thin ice."],
+  ["A square peg in a round hole","a person unsuited to the position they are in","As an accountant he was a square peg in a round hole."],
+  ["To the manner born","naturally suited to a situation, as if from birth","She led the team as if to the manner born."],
+  ["All agog","full of eager excitement / anticipation","The children were all agog on the trip."],
+  ["Face the music","accept the unpleasant consequences","He broke the rule and had to face the music."],
+  ["A storm in a teacup","a lot of fuss over a trivial matter","The quarrel was just a storm in a teacup."],
+  ["To smell a rat","to suspect that something is wrong","When he lied twice, I began to smell a rat."],
+  ["A wild goose chase","a hopeless, pointless search","The false tip sent us on a wild goose chase."],
+  ["To end in smoke","to come to nothing","All his big plans ended in smoke."],
+  ["At one's wits' end","not knowing what to do","With no money left, she was at her wits' end."],
+  ["A bolt from the blue","a sudden, unexpected (usually bad) event","His resignation was a bolt from the blue."],
+  ["To cut a sorry figure","to make a poor impression","He cut a sorry figure in the debate."],
+];
+const PYQ_SYN=[
+  ["Wrath","ANT · anger, fury","Calm / Pleasure"],
+  ["Erratic","ANT · irregular, unpredictable","Consistent / Regular"],
+  ["Felicitous","ANT · apt, well-chosen","Inapt / Inappropriate"],
+  ["Benign","ANT · kind, harmless","Malignant / Harmful"],
+  ["Opaque","ANT · not see-through","Transparent"],
+  ["Beguile","SYN · to charm or deceive","Charm / Deceive"],
+  ["Abhor","SYN · to hate strongly","Detest / Loathe"],
+  ["Baffle","SYN · to confuse","Perplex / Bewilder"],
+  ["Vehement","SYN · forceful, intense","Intense / Fervent"],
+  ["Pacify","SYN · to calm down","Appease / Soothe"],
+  ["Augment","SYN · to increase","Enhance / Boost"],
+  ["Sagacious","SYN · wise, shrewd","Wise / Astute"],
+];
+const PYQ_OW=[
+  ["One who loves all mankind","Philanthropist"],
+  ["One who hates mankind","Misanthrope"],
+  ["A government run by officials","Bureaucracy"],
+  ["A person who collects coins","Numismatist"],
+  ["A person who collects stamps","Philatelist"],
+  ["One who walks in their sleep","Somnambulist"],
+  ["A place where bees are kept","Apiary"],
+  ["An abnormal fear of water","Hydrophobia"],
+  ["One unable to pay their debts","Insolvent"],
+  ["One who abandons their religion or principles","Apostate"],
+  ["That which cannot be read","Illegible"],
+  ["A speech made without preparation","Extempore"],
+];
+
+const SYN=[
+  ["Abandon","give up / leave","Forsake"],
+  ["Benevolent","kind, generous","Benign"],
+  ["Candid","frank, honest","Forthright"],
+  ["Concise","short and clear","Succinct"],
+  ["Cordial","warm, friendly","Genial"],
+  ["Deter","discourage","Dissuade"],
+  ["Diligent","hard-working","Industrious"],
+  ["Eloquent","fluent in speech","Articulate"],
+  ["Enhance","improve, increase","Augment"],
+  ["Frugal","careful with money","Thrifty"],
+  ["Gregarious","sociable","Outgoing"],
+  ["Hamper","to hinder","Impede"],
+  ["Impeccable","flawless","Faultless"],
+  ["Jovial","cheerful","Jolly"],
+  ["Lucid","clear, easy to follow","Coherent"],
+  ["Meticulous","very careful","Scrupulous"],
+  ["Obstinate","stubborn","Adamant"],
+  ["Pragmatic","practical","Realistic"],
+  ["Resilient","recovers quickly","Tough"],
+  ["Sagacious","wise","Shrewd"],
+  ["Tenacious","persistent","Determined"],
+  ["Ubiquitous","present everywhere","Omnipresent"],
+  ["Vigilant","watchful","Alert"],
+  ["Wary","cautious","Guarded"],
+  ["Zealous","very enthusiastic","Fervent"],
+];
+const ANTO=[
+  ["Abundant","Scarce"],["Benevolent","Malevolent"],["Candid","Evasive"],
+  ["Diligent","Indolent (lazy)"],["Frugal","Extravagant"],["Gregarious","Reclusive"],
+  ["Humble","Arrogant"],["Jovial","Gloomy"],["Rigid","Flexible"],
+  ["Transparent","Opaque"],["Unite","Divide"],["Victory","Defeat"],
+  ["Wax","Wane"],["Zenith","Nadir"],["Barren","Fertile"],
+  ["Condemn","Praise"],["Dusk","Dawn"],["Expand","Contract"],
+  ["Feeble","Robust"],["Genuine","Counterfeit"],["Harsh","Gentle"],
+  ["Optimist","Pessimist"],["Scarcity","Abundance"],["Yield","Resist"],
+];
+const OW=[
+  ["One who eats everything","Omnivore"],
+  ["One who eats human flesh","Cannibal"],
+  ["A person who does not believe in God","Atheist"],
+  ["A person who knows many languages","Polyglot"],
+  ["A speech made without preparation","Extempore"],
+  ["Study of ancient things / ruins","Archaeology"],
+  ["One who studies birds","Ornithologist"],
+  ["Government by the people","Democracy"],
+  ["A medicine that kills germs","Antiseptic"],
+  ["A cure for all diseases","Panacea"],
+  ["That which cannot be corrected","Incorrigible"],
+  ["That which cannot be avoided","Inevitable"],
+  ["That which cannot be believed","Incredible"],
+  ["One who walks on foot","Pedestrian"],
+  ["A person who loves books","Bibliophile"],
+  ["One who is all-powerful","Omnipotent"],
+  ["One who knows everything","Omniscient"],
+  ["A doctor who treats children","Paediatrician"],
+  ["A place for keeping birds","Aviary"],
+  ["Animals that live on land and water","Amphibians"],
+  ["A life story written by oneself","Autobiography"],
+  ["Words written on a tomb","Epitaph"],
+  ["One who cannot read or write","Illiterate"],
+  ["Something that can be eaten","Edible"],
+];
+const IDIOM=[
+  ["A blessing in disguise","a good thing that first seemed bad","Losing that job was a blessing in disguise."],
+  ["Bite the bullet","endure something painful / unavoidable","She bit the bullet and apologised."],
+  ["Break the ice","start a conversation","He told a joke to break the ice."],
+  ["Burn the midnight oil","work late into the night","He burned the midnight oil before exams."],
+  ["A piece of cake","very easy","The last paper was a piece of cake."],
+  ["Hit the nail on the head","be exactly right","You hit the nail on the head."],
+  ["Let the cat out of the bag","reveal a secret","He let the cat out of the bag about the surprise."],
+  ["Once in a blue moon","very rarely","She calls once in a blue moon."],
+  ["Pull someone's leg","to tease / joke","Relax, I'm just pulling your leg."],
+  ["Spill the beans","reveal a secret","Who spilled the beans?"],
+  ["Under the weather","feeling ill","I'm a bit under the weather today."],
+  ["The ball is in your court","it's your decision now","I've done my part; the ball is in your court."],
+  ["Beat around the bush","avoid the main point","Stop beating around the bush."],
+  ["Cost an arm and a leg","very expensive","That phone cost an arm and a leg."],
+  ["Get cold feet","become nervous before an event","He got cold feet before the interview."],
+  ["In hot water","in trouble","He's in hot water with his boss."],
+  ["Make ends meet","manage on limited money","They work hard to make ends meet."],
+  ["On cloud nine","extremely happy","She was on cloud nine after the result."],
+  ["Turn a blind eye","deliberately ignore","The guard turned a blind eye."],
+  ["Kill two birds with one stone","solve two problems at once","Cycling to work kills two birds with one stone."],
+  ["Bite off more than you can chew","take on too much","He bit off more than he could chew."],
+  ["The last straw","the final small problem one can bear","Her rude reply was the last straw."],
+  ["Throw in the towel","give up","Don't throw in the towel so soon."],
+  ["A dime a dozen","very common, cheap","Such apps are a dime a dozen."],
+];
+const EXTRA=[
+  ["Abate","to lessen / reduce"],["Brevity","shortness (in speech/writing)"],
+  ["Coerce","to force"],["Deceit","dishonesty"],["Elated","very happy"],
+  ["Fickle","changing often, unreliable"],["Grudge","a lasting resentment"],
+  ["Hinder","to obstruct"],["Infamous","famous for bad reasons"],
+  ["Jeopardy","danger / risk"],["Keen","sharp / eager"],["Lenient","not strict"],
+  ["Mitigate","to make less severe"],["Naive","innocent, inexperienced"],
+  ["Obsolete","out of date"],["Plausible","believable"],["Quell","to suppress / calm"],
+  ["Rebuke","to scold"],["Scrutiny","close examination"],["Trivial","unimportant"],
+  ["Vague","unclear"],["Wither","to dry up / shrink"],["Yearn","to long for"],
+  ["Astute","clever, sharp-minded"],["Candour","honesty, frankness"],
+];
+
+function fill(id, rows, three){
+  const el=document.getElementById(id);
+  el.innerHTML=rows.map(r=>{
+    if(three) return `<div class="row"><div class="w">${r[0]}</div><div class="m">${r[1]}</div><div class="m"><b>${r[2]}</b></div></div>`;
+    if(r.length===3) return `<div class="row" style="grid-template-columns:minmax(140px,1fr) 1.5fr"><div class="w">${r[0]}</div><div class="m"><b>${r[1]}</b> — ${r[2]}</div></div>`;
+    return `<div class="row"><div class="w">${r[0]}</div><div class="m"><b>${r[1]}</b></div></div>`;
+  }).join("");
+}
+fill("pyqIdiom",PYQ_IDIOM);
+fill("pyqSyn",PYQ_SYN,true);
+fill("pyqOw",PYQ_OW);
+fill("synBank",SYN,true);
+fill("antoBank",ANTO.map(a=>[a[0],`<span class="pair"><span class="anto">${a[1]}</span></span>`]));
+fill("owBank",OW);
+fill("idiomBank",IDIOM);
+fill("extraBank",EXTRA);
+</script>
+</body>
+</html>
