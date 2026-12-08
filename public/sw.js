@@ -1,4 +1,4 @@
-const CACHE = "afcat-v3";
+const CACHE = "afcat-v4";
 const CORE = ["./", "./index.html", "./english.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (e) => {

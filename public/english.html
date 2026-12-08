@@ -106,11 +106,16 @@
   .papers .go{margin-left:auto;color:var(--muted);font-size:1.1rem;flex:none}
   .tag{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 7px;vertical-align:middle;margin-left:7px}
   footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;text-align:center}
+
+  .back{width:34px;height:34px;flex:none;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+  .back:hover{border-color:var(--accent);color:var(--accent)}
+  .back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
   <header class="appbar">
     <div class="appbar-in">
+      <a class="back" href="./" aria-label="Back to home"><svg viewBox="0 0 24 24"><polyline points="15,5 8,12 15,19"/></svg></a>
       <div class="brand"><span class="mk">Aa</span> Grasp · English</div>
     </div>
   </header>
@@ -520,6 +525,35 @@ const SYN=[
   ["Vigilant","watchful","Alert"],
   ["Wary","cautious","Guarded"],
   ["Zealous","very enthusiastic","Fervent"],
+  ["Abhor","hate strongly","Detest"],
+  ["Affable","friendly, easy to talk to","Amiable"],
+  ["Alleviate","relieve, ease","Mitigate"],
+  ["Amicable","friendly, peaceable","Cordial"],
+  ["Arduous","difficult, tiring","Strenuous"],
+  ["Astute","clever, sharp","Shrewd"],
+  ["Audacious","bold, daring","Intrepid"],
+  ["Baffle","to confuse","Perplex"],
+  ["Belligerent","hostile, aggressive","Combative"],
+  ["Cajole","coax, persuade","Wheedle"],
+  ["Callous","unfeeling, hard-hearted","Heartless"],
+  ["Clandestine","secret, hidden","Covert"],
+  ["Daunt","to intimidate","Discourage"],
+  ["Dearth","scarcity, lack","Shortage"],
+  ["Elated","overjoyed","Thrilled"],
+  ["Fervent","passionate, intense","Ardent"],
+  ["Gigantic","huge","Colossal"],
+  ["Hasten","to hurry","Accelerate"],
+  ["Indolent","lazy","Slothful"],
+  ["Jubilant","joyful","Elated"],
+  ["Keen","eager, sharp","Enthusiastic"],
+  ["Lethargic","sluggish, dull","Listless"],
+  ["Opulent","wealthy, luxurious","Affluent"],
+  ["Perilous","dangerous","Hazardous"],
+  ["Rampant","widespread, unchecked","Unrestrained"],
+  ["Scrutinize","examine closely","Inspect"],
+  ["Tranquil","calm, peaceful","Serene"],
+  ["Venerate","respect deeply","Revere"],
+  ["Vindicate","clear of blame","Exonerate"],
 ];
 const ANTO=[
   ["Abundant","Scarce"],["Benevolent","Malevolent"],["Candid","Evasive"],
@@ -530,6 +564,17 @@ const ANTO=[
   ["Condemn","Praise"],["Dusk","Dawn"],["Expand","Contract"],
   ["Feeble","Robust"],["Genuine","Counterfeit"],["Harsh","Gentle"],
   ["Optimist","Pessimist"],["Scarcity","Abundance"],["Yield","Resist"],
+  ["Accept","Reject"],["Amateur","Professional"],["Ancient","Modern"],
+  ["Ascend","Descend"],["Bold","Timid"],["Bright","Dull"],
+  ["Brave","Cowardly"],["Captivity","Freedom"],["Clumsy","Graceful"],
+  ["Concealed","Revealed"],["Courteous","Rude"],["Deliberate","Accidental"],
+  ["Dense","Sparse"],["Despair","Hope"],["Dwarf","Giant"],
+  ["Encourage","Discourage"],["Exterior","Interior"],["Frank","Reserved"],
+  ["Generous","Stingy"],["Guilty","Innocent"],["Humid","Dry"],
+  ["Include","Exclude"],["Lenient","Strict"],["Majority","Minority"],
+  ["Mortal","Immortal"],["Native","Foreigner"],["Permanent","Temporary"],
+  ["Prudent","Reckless"],["Rapid","Slow"],["Scatter","Gather"],
+  ["Shallow","Deep"],["Superior","Inferior"],["Vague","Clear"],
 ];
 const OW=[
   ["One who eats everything","Omnivore"],
@@ -556,6 +601,34 @@ const OW=[
   ["Words written on a tomb","Epitaph"],
   ["One who cannot read or write","Illiterate"],
   ["Something that can be eaten","Edible"],
+  ["One who loves all mankind","Philanthropist"],
+  ["One who hates mankind","Misanthrope"],
+  ["A government run by officials","Bureaucracy"],
+  ["A person who collects coins","Numismatist"],
+  ["A person who collects stamps","Philatelist"],
+  ["One who walks in their sleep","Somnambulist"],
+  ["A place where bees are kept","Apiary"],
+  ["An abnormal fear of water","Hydrophobia"],
+  ["One unable to pay their debts","Insolvent"],
+  ["One who abandons their religion or principles","Apostate"],
+  ["That which cannot be read","Illegible"],
+  ["A person who talks too much","Loquacious"],
+  ["One who is new to a profession","Novice"],
+  ["A hater of women","Misogynist"],
+  ["A list of books or items","Catalogue"],
+  ["A person who writes for newspapers","Journalist"],
+  ["A doctor who treats teeth","Dentist"],
+  ["One who studies the stars and planets","Astronomer"],
+  ["A government by a king or queen","Monarchy"],
+  ["One who can use both hands equally well","Ambidextrous"],
+  ["That which lasts only a short time","Ephemeral"],
+  ["A person appointed to settle a dispute","Arbitrator"],
+  ["One who does not drink alcohol","Teetotaller"],
+  ["A place where dead bodies are kept","Mortuary"],
+  ["One who cannot make a mistake","Infallible"],
+  ["A word opposite in meaning to another","Antonym"],
+  ["One who settles in a foreign country","Immigrant"],
+  ["One who leaves their country to settle abroad","Emigrant"],
 ];
 const IDIOM=[
   ["A blessing in disguise","a good thing that first seemed bad","Losing that job was a blessing in disguise."],
@@ -582,6 +655,26 @@ const IDIOM=[
   ["The last straw","the final small problem one can bear","Her rude reply was the last straw."],
   ["Throw in the towel","give up","Don't throw in the towel so soon."],
   ["A dime a dozen","very common, cheap","Such apps are a dime a dozen."],
+  ["Add fuel to the fire","make a bad situation worse","His joke only added fuel to the fire."],
+  ["At the drop of a hat","without any hesitation","She'll help at the drop of a hat."],
+  ["Barking up the wrong tree","pursuing a mistaken idea","If you suspect me, you're barking up the wrong tree."],
+  ["Call it a day","stop work for now","We've done enough; let's call it a day."],
+  ["Cut corners","do something cheaply or carelessly","Don't cut corners on safety."],
+  ["Play devil's advocate","argue the opposite side for debate","Let me play devil's advocate here."],
+  ["Get out of hand","become out of control","The party got out of hand."],
+  ["Give the benefit of the doubt","trust despite some doubt","I'll give him the benefit of the doubt."],
+  ["Go the extra mile","make more effort than expected","She always goes the extra mile for clients."],
+  ["Hit the sack","go to bed","I'm tired; I'll hit the sack."],
+  ["Jump on the bandwagon","join a popular trend","Everyone jumped on the bandwagon."],
+  ["Miss the boat","miss an opportunity","He missed the boat by applying late."],
+  ["Out of the blue","suddenly, unexpectedly","She called me out of the blue."],
+  ["Rain on someone's parade","spoil someone's plans","I hate to rain on your parade, but it's off."],
+  ["See eye to eye","to agree fully","We don't always see eye to eye."],
+  ["Sit on the fence","avoid taking sides","Stop sitting on the fence and decide."],
+  ["Steal someone's thunder","take credit for another's work","He stole my thunder in the meeting."],
+  ["A taste of your own medicine","the same bad treatment you gave others","Now he gets a taste of his own medicine."],
+  ["The tip of the iceberg","a small visible part of a big problem","These complaints are just the tip of the iceberg."],
+  ["Through thick and thin","in good times and bad","They stayed friends through thick and thin."],
 ];
 const EXTRA=[
   ["Abate","to lessen / reduce"],["Brevity","shortness (in speech/writing)"],
@@ -594,6 +687,20 @@ const EXTRA=[
   ["Rebuke","to scold"],["Scrutiny","close examination"],["Trivial","unimportant"],
   ["Vague","unclear"],["Wither","to dry up / shrink"],["Yearn","to long for"],
   ["Astute","clever, sharp-minded"],["Candour","honesty, frankness"],
+  ["Adversity","hardship, misfortune"],["Cacophony","harsh mix of sounds"],
+  ["Diligence","careful, persistent effort"],["Frivolous","not serious, trivial"],
+  ["Garrulous","excessively talkative"],["Haughty","arrogant, proud"],
+  ["Impartial","fair, unbiased"],["Jubilation","great joy"],
+  ["Kindle","to light, or arouse a feeling"],["Lucrative","profitable"],
+  ["Malice","desire to harm others"],["Nonchalant","casually calm, indifferent"],
+  ["Opulent","wealthy, luxurious"],["Pensive","deeply, often sadly, thoughtful"],
+  ["Quandary","a state of uncertainty"],["Reticent","reserved, saying little"],
+  ["Spontaneous","unplanned, natural"],["Tedious","boring and long"],
+  ["Unanimous","fully in agreement"],["Verbose","using too many words"],
+  ["Whimsical","playfully fanciful"],["Xenophobia","fear or dislike of foreigners"],
+  ["Zeal","great energy or enthusiasm"],["Benign","gentle, harmless"],
+  ["Prudent","wise, careful"],["Sabotage","to deliberately damage or obstruct"],
+  ["Tranquillity","calmness, peace"],["Ambiguous","open to more than one meaning"],
 ];
 
 function fill(id, rows, three){
